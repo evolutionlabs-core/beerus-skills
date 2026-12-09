@@ -1,0 +1,11 @@
+{
+  "name": "beerus",
+  "description": "Teaches coding agents to use Beerus, the local copy of Nigeria's banking infrastructure: transfers, balances, accounts, NIP, settlement and Connect.",
+  "version": "0.1.0",
+  "skills": ["./skills/"],
+  "author": { "name": "Evolution Labs" },
+  "homepage": "https://github.com/evolutionlabs-core/beerus",
+  "repository": "https://github.com/evolutionlabs-core/beerus-skills",
+  "license": "AGPL-3.0",
+  "keywords": ["beerus", "banking", "nigeria", "nibss", "nip", "fintech"]
+}

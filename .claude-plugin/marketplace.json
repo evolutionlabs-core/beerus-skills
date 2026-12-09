@@ -1,0 +1,12 @@
+{
+  "name": "beerus-skills",
+  "owner": { "name": "Evolution Labs" },
+  "plugins": [
+    {
+      "name": "beerus",
+      "source": "./",
+      "description": "Teaches coding agents to use Beerus, the local copy of Nigeria's banking infrastructure.",
+      "category": "developer-tools"
+    }
+  ]
+}
