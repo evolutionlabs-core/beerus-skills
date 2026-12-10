@@ -90,4 +90,4 @@ When a Beerus release changes a command, update [cli.md](skills/beerus/reference
 
 ## License
 
-AGPL-3.0. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
