@@ -24,6 +24,7 @@ Beerus runs Nigerian banks, NIBSS, the CBN and an open banking aggregator (Conne
 - **Lists are paged.** `customers`, `accounts` and `statement` show one page; follow `next_cursor` (`--json`) before saying something is missing.
 - **Use `beerus`, never the banks' databases or the files in `.beerus`.** Reading or editing them directly gives wrong answers and breaks state. To change the setup, export it to a file outside `.beerus` (see Common tasks).
 - **`beerus use BANK` opens an interactive shell a tool call can't drive.** Pass `--bank` on every command.
+- **Never print an API key or client secret in your answer.** `beerus business add` and `beerus partner add` show it once: save it to `.env` (or where the user says) and name the file and variable. Show it only if the user asks.
 - **The installed binary wins.** If a flag here fails, read `beerus COMMAND --help` and `beerus version`.
 
 ## Start by looking
@@ -78,6 +79,7 @@ beerus statement ACCOUNT --bank bank-a
 beerus export -o setup.yaml && beerus diff -f setup.yaml && beerus apply -f setup.yaml   # change banks, partners, tsq_after
 ```
 
+- **Missing customer details:** customers are test data. If the user gives no phone or date of birth, make them up (a different phone like 08031234567 for each customer, a date of birth over 18 years ago as YYYY-MM-DD) and say which you used.
 - **Closing:** an account closes only at zero balance, and a customer only with no open accounts. Move the money out first (where the user says), then close the account, then the customer.
 - **Faults** (`beerus fault down|timeout|drop-response|settlement-delay`) are for testing failures. Clear them with `beerus fault clear --bank BANK` afterwards unless the user wants them kept.
 - For any command or flag not shown here, read `references/cli.md`: it has every command's exact usage and options.
