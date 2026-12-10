@@ -17,7 +17,20 @@ For code that acts as a fintech on a sponsor bank: a pool account, virtual accou
 beerus business add --bank bank-a --name "My App" --webhook-url http://localhost:3000/webhooks/beerus
 ```
 
-It prints the business ID, the pool account, the business API URL (such as `http://bank-a.localhost:PORT/business/v1`) and the key. **The key is shown once.** Save it to `.env` straight away, as for example `BEERUS_BUSINESS_KEY` and `BEERUS_BUSINESS_API_URL`, and check `.env` is in `.gitignore`. A lost key needs `beerus business rekey`, which stops the old one.
+It prints the business ID, the pool account, the business API URL (such as `http://bank-a.localhost:PORT/business/v1`) and the key. **The key is shown once**, and a lost key needs `beerus business rekey`, which stops the old one. Don't throw the output away to hide the key: send it straight into `.env` instead, so it is saved but never printed.
+
+```bash
+touch .env && chmod 600 .env && grep -qx .env .gitignore 2>/dev/null || echo .env >> .gitignore
+beerus business add --bank bank-a --name "My App" --webhook-url http://localhost:3000/webhooks/beerus --json \
+  | node -e 'const b = JSON.parse(require("fs").readFileSync(0, "utf8"));
+require("fs").appendFileSync(".env", `BEERUS_BUSINESS_KEY=${b.key}\nBEERUS_BUSINESS_API_URL=${b.api_url}\n`);
+console.log(`Added ${b.id}, pool account ${b.pool_nuban}. Key saved to .env as BEERUS_BUSINESS_KEY.`)'
+echo "BEERUS_WEBHOOK_PUBLIC_KEY=$(beerus business webhooks --bank bank-a | sed -n 's/^Signing key: //p')" >> .env
+```
+
+The `--json` fields are `id`, `name`, `pool_nuban`, `key` and `api_url`.
+
+**Node can fail on `bank-a.localhost` (`getaddrinfo ENOTFOUND`) where curl works**, because curl resolves `*.localhost` itself and Node asks the system. In code, use `http://127.0.0.1:PORT/business/v1` with the same port. To fix it for every tool, add the hosts to `/etc/hosts` as `references/troubleshooting.md` says.
 
 Other commands: `beerus business list|rekey|remove --bank BANK`, `beerus business webhooks --bank BANK` (deliveries and the signing public key), `beerus business webhooks replay WEBHOOK_ID --bank BANK`.
 
@@ -75,6 +88,20 @@ The bank POSTs JSON to the business's `--webhook-url`:
 | `transfer.failed` | A NIP send failed after the debit, which was reversed. Same fields, with the failing `response_code` |
 
 Same-bank transfers send no webhook.
+
+The event name is in the body's `event` field (there is no `type` or `data` wrapper). A `transfer.credited` body:
+
+```json
+{
+  "event": "transfer.credited",
+  "session_id": "000002261210153648539306558209",
+  "account_number": "0000000021",
+  "amount_minor": 500000,
+  "narration": "Paylite test",
+  "from": { "name": "Test Payer", "account_number": "0000000028", "bank_code": "000002", "bank_name": "Bank B" },
+  "credited_at": "2026-12-10T15:36:48.533+01:00"
+}
+```
 
 Headers: `webhook-id` (the same on every retry), `webhook-timestamp` (Unix seconds), `webhook-signature` (`v1a,` + base64 Ed25519 signature of `webhook-id.webhook-timestamp.body`). The public key starts `whpk_` and comes from `beerus business webhooks --bank BANK`. Store it in `.env` too.
 

@@ -25,7 +25,7 @@ Beerus runs Nigerian banks, NIBSS, the CBN and an open banking aggregator (Conne
 - **Lists are paged.** `customers`, `accounts` and `statement` show one page; follow `next_cursor` (`--json`) before saying something is missing.
 - **Use `beerus`, never the banks' databases or the files in `.beerus`.** Reading or editing them directly gives wrong answers and breaks state. To change the setup, export it to a file outside `.beerus` (see Common tasks).
 - **`beerus use BANK` opens an interactive shell a tool call can't drive.** Pass `--bank` on every command.
-- **Never print an API key or client secret in your answer.** `beerus business add` and `beerus partner add` show it once: save it to `.env` (or where the user says) and name the file and variable. Show it only if the user asks.
+- **Never print an API key or client secret in your answer.** `beerus business add` and `beerus partner add` show it once: pipe their `--json` output straight into `.env` (or where the user says; `references/business-api.md` has the command) and name the file and variable. Never discard that output, or the key is lost. Show it only if the user asks.
 - **The installed binary wins.** If a flag here fails, read `beerus COMMAND --help` and `beerus version`.
 
 ## Start by looking
