@@ -1,6 +1,7 @@
 ---
 name: beerus
-description: Do banking tasks on Beerus, the local Nigerian banking system in this project. Use it for any request to deposit, withdraw, transfer or send money, pay someone, check a balance or statement, add a customer, open, close or upgrade an account, or create or close a bank, when the project has a `.beerus` folder or a `beerus` command: those banks (Bank A, Bank B and so on) are Beerus banks the user controls, so act on them with `beerus` and never tell the user to use a real bank's app. Also use it whenever the user mentions Beerus, NIP transfers, NIBSS, CBN settlement, kobo amounts, a pool account, virtual accounts, Beerus webhooks or Connect, or writes code for a fintech, payout, wallet or open banking flow against a local bank.
+description: >-
+  Do banking tasks on Beerus, the local Nigerian banking system in this project. Use it for any request to deposit, withdraw, transfer or send money, pay someone, check a balance or statement, add a customer, open, close or upgrade an account, or create or close a bank, when the project has a `.beerus` folder or a `beerus` command: those banks (Bank A, Bank B and so on) are Beerus banks the user controls, so act on them with `beerus` and never tell the user to use a real bank's app. Also use it whenever the user mentions Beerus, NIP transfers, NIBSS, CBN settlement, kobo amounts, a pool account, virtual accounts, Beerus webhooks or Connect, or writes code for a fintech, payout, wallet or open banking flow against a local bank.
 allowed-tools: Bash(beerus *)
 ---
 
