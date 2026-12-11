@@ -6,6 +6,6 @@
   "author": { "name": "Evolution Labs" },
   "homepage": "https://github.com/evolutionlabs-core/beerus",
   "repository": "https://github.com/evolutionlabs-core/beerus-skills",
-  "license": "AGPL-3.0",
+  "license": "MIT",
   "keywords": ["beerus", "banking", "nigeria", "nibss", "nip", "fintech"]
 }
